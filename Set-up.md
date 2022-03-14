@@ -13,7 +13,8 @@ You can click below to see and follow the set up recipe. This shouldn't take lon
 #Give it a meaningful name related to your work. 
 mkdir YourFolder
 cd YourFolder
-#At the moment of writing these instructions this is the latest available CMSSW version
+#At the moment of writing these instructions this is the latest 
+#available CMSSW version.
 cmsrel CMSSW_12_3_0_pre6
 cd CMSSW_12_3_0_pre6/src
 cmsenv

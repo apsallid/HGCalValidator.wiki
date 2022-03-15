@@ -39,7 +39,7 @@ is the basic function which can be found in [here](https://github.com/apsallid/H
 
 ## Plots
 
-Let's only place here a couple of plots and try to explain how they are created. Here we place `sumLCeneOverEgen.png`.
+Let's place here a plot and try to explain how it is created. So, below we place `sumLCeneOverEgen.png`.
 
 ![](https://apsallid.web.cern.ch/apsallid/output_forChinZhen/sumLCeneOverEgen.png)
 

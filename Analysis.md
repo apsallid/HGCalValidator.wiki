@@ -1,3 +1,5 @@
+## Introduction
+
 In this section we will go through the relevant scripts that read the input root file. You should first check the 
 [Input](https://github.com/apsallid/HGCalValidator/wiki/Input) section before proceeding to this one. 
 
@@ -27,6 +29,11 @@ The time command will print at the end the time passed in seconds until the scri
 
 ## Diving deeper
 
+The basic script described in the previous subsection depends on two other scripts, [hgcalHelpers.py](https://github.com/apsallid/HGCalValidator/blob/master/HGCalAnalysis/python/hgcalHelpers.py) and [hgcalHistHelpers.py](https://github.com/apsallid/HGCalValidator/blob/master/HGCalAnalysis/python/hgcalHistHelpers.py). Both contain much more material than the one we will cover here reaching even directed graphs, so feel free to browse through them when you finished with this section. 
+
+[hgcalHelpers.py](https://github.com/apsallid/HGCalValidator/blob/master/HGCalAnalysis/python/hgcalHelpers.py) needs the functions defined in [hgcalHistHelpers.py](https://github.com/apsallid/HGCalValidator/blob/master/HGCalAnalysis/python/hgcalHistHelpers.py), so let's start from that. 
+When working with LayerClusters [analyzeLayerClusters](https://github.com/apsallid/HGCalValidator/blob/master/HGCalAnalysis/python/monitorHGCAL.py#L73-L74)
+is the basic function which can be found in [here](https://github.com/apsallid/HGCalValidator/blob/master/HGCalAnalysis/python/hgcalHelpers.py#L130), that is in [hgcalHistHelpers.py](https://github.com/apsallid/HGCalValidator/blob/master/HGCalAnalysis/python/hgcalHistHelpers.py). Due to the work done behind the scenes by [NtupleDataFormat.py](https://github.com/apsallid/HGCalValidator/blob/master/HGCalAnalysis/python/NtupleDataFormat.py) we can easily loop through the events and create the dataframe in these [lines](https://github.com/apsallid/HGCalValidator/blob/master/HGCalAnalysis/python/hgcalHelpers.py#L221-L227). In case you wish to switch to RDataFrame check the SimCluster example in the same file a few lines above [here](https://github.com/apsallid/HGCalValidator/blob/master/HGCalAnalysis/python/hgcalHelpers.py#L103-L105). We have explained the meaning of each of these variables finally saved in the dataframe in the [Input](https://github.com/apsallid/HGCalValidator/wiki/Input) section
 
 
 

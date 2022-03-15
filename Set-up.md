@@ -20,6 +20,8 @@ cd CMSSW_12_3_0_pre6/src
 cmsenv
 # The new package
 git clone git@github.com:apsallid/HGCalValidator
+# For the style
+cp /afs/cern.ch/work/a/apsallid/public/HGCal/rootlogon.C .
 # Compile
 scram b -j 8
 

@@ -1,0 +1,24 @@
+In this section we will go through the relevant scripts that read the input root file. You should first check the 
+Input section before proceeding to this one. 
+
+The code responsible for the analysis is written in python and dataframes are used. When running SimCluster objects we 
+are using the RDataFrame technology, which is by far superior with the multithreading feature. However, for 
+LayerCluster that we will be working here, simple pandas dataframes will do, that is up to 1000 events. 
+When reaching 10000 events someone should move to RDataFrame. 
+
+As mentioned in the main README file, we have followed the basic/official HGCAL ntuple tools, which at the moment is unmaintained. 
+They provide many helpful python functions so that we can easily access/loop through branches of ROOT trees which aren't simple 
+numbers but C++ objects. For example, when looping in LayerClusters there are simple integer/float branches but there are also 
+C++ vectors to save all recostructed hits of a LayerCluster. This is performed easily thanks to specific functions [here](https://github.com/apsallid/HGCalValidator/blob/master/HGCalAnalysis/python/NtupleDataFormat.py). 
+
+The basic script is [monitorHGCAL.py](https://github.com/apsallid/HGCalValidator/blob/master/HGCalAnalysis/python/monitorHGCAL.py). Go through the basic options [here](https://github.com/apsallid/HGCalValidator/blob/master/HGCalAnalysis/python/monitorHGCAL.py#L22-L31) to understand each one. 
+In order to run this succesfully, the set up recipe in the [Set up](https://github.com/apsallid/HGCalValidator/wiki/Set-up) section should be run first. 
+
+To run through LayerClusters tree in the input ROOT file do: 
+
+time python3 HGCalValidator/HGCalAnalysis/python/monitorHGCAL.py --input hgc.root --object LayerClusters --maxEvents -1 --verbosityLevel 2 --output output_test --outDir output_forChinZhen --genEnergy 100
+
+The time command will print at the end the time passed in seconds until the script finishes. Observe we have migrated to python3. Then, there is the part to the script. Now, `input` option contains the input root file. `object` is the object we want to run to and it is set to LayerClusters. Other objects that someone could run are SimClusters, ticlTrackstersMerge (the tracksters from all iterations merged), ticlSimTracksters, TrackstersAssociators. 
+`maxEvents` is set to -1, meaning we want to run through all events. `verbosityLevel` is set to 2 for maximum print out and debugging, so that we know what is happening in each stage of running. The plots ill 
+
+

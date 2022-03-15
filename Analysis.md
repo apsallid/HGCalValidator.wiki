@@ -37,6 +37,15 @@ is the basic function which can be found in [here](https://github.com/apsallid/H
 
 [hgcalHistHelpers.py](https://github.com/apsallid/HGCalValidator/blob/master/HGCalAnalysis/python/hgcalHistHelpers.py) contains, along with helpful histogram functions, [layerClusterPlots](https://github.com/apsallid/HGCalValidator/blob/master/HGCalAnalysis/python/hgcalHelpers.py#L231) which is responsible for producing all the Layclusters plots in the output directory you specified above. Very basic manipulations of the dataframes are performed to create a list with the desired values to be histogrammed. Then, using histValue1D we save the png of the histogram. 
 
+## Plots
+
+Let's only place here a couple of plots and try to explain how they are created. Here we place `sumLCeneOverEgen.png`.
+
+![](https://apsallid.web.cern.ch/apsallid/output_forChinZhen/sumLCeneOverEgen.png)
+
+ You can find the code responsible for this plot in [these lines](https://github.com/apsallid/HGCalValidator/blob/master/HGCalAnalysis/python/hgcalHelpers.py#L231)
+
+
 
 
 

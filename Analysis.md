@@ -11,6 +11,8 @@ They provide many helpful python functions so that we can easily access/loop thr
 numbers but C++ objects. For example, when looping through LayerClusters there are simple integer/float branches but there are also 
 C++ vectors to save all recostructed hits of a LayerCluster. These loops are performed easily thanks to specific functions [here](https://github.com/apsallid/HGCalValidator/blob/master/HGCalAnalysis/python/NtupleDataFormat.py). 
 
+## The basic script
+
 The basic script is [monitorHGCAL.py](https://github.com/apsallid/HGCalValidator/blob/master/HGCalAnalysis/python/monitorHGCAL.py). Go through the basic options [here](https://github.com/apsallid/HGCalValidator/blob/master/HGCalAnalysis/python/monitorHGCAL.py#L22-L31) to understand each one. 
 In order to run this succesfully, the set up recipe in the [Set up](https://github.com/apsallid/HGCalValidator/wiki/Set-up) section should be run first. 
 
@@ -22,5 +24,9 @@ time python3 HGCalValidator/HGCalAnalysis/python/monitorHGCAL.py --input hgc.roo
 
 The time command will print at the end the time passed in seconds until the script finishes. Observe we have migrated to python3. Then, there is the path to the script. Now, `input` option contains the input root file. `object` is the object we want to run to and it is set to LayerClusters. Other objects that someone could run are SimClusters, ticlTrackstersMerge (the tracksters from all iterations merged), ticlSimTracksters, TrackstersAssociators. 
 `maxEvents` is set to -1, meaning we want to run through all events. `verbosityLevel` is set to 2 for maximum print out and debugging, so that we know what is happening in each stage of running. The plots will be in the folder you have specified in `outDir` options. Finally, `genEnergy` is the energy in GeV of the input sample, which here is 100, that means 100 GeV. 
+
+## Diving deeper
+
+
 
 

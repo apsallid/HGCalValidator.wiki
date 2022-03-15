@@ -7,14 +7,11 @@ In this exercise we will be working with LCs. In the input file you will find th
 | Variables | Description |
 |:----------|:------|
 |*EventId* | An integer starting from 0 to keep track of which event we are processing.| 
-|*EventIdFromFile* | Another variable to track down an event but may not start from 0 coming from the id().event() method here https* |//github.com/apsallid/HGCalValidator/blob/master/HGCalAnalysis/interface/HGCalInfo.h#L73
-|*id* | An integer number starting from zero to know which layercluster (LC) we are working with. 
-|*trackster_id* | If there is a trackster related to the LC we are working with, then this is the trackster's id, an integer number starting from zero. 
+|*EventIdFromFile* | Another variable to track down an event but may not start from 0 coming from the id().event() method [here](https://github.com/apsallid/HGCalValidator/blob/master/HGCalAnalysis/interface/HGCalInfo.h#L73) | 
+|*id* | An integer number starting from 0 to know which layercluster (LC) we are working with. 
+|*trackster_id* | If there is a trackster related to the LC we are working with, then this is the trackster's id, an integer number starting from zero. If there isn't any then this has 9999 value. 
 |*eta, phi, pt, energy, x, y, z* | LC's eta, phi, pt, energy, x, y, z. Remember CMS units are cm and GeV. 
-|*layer* | The layer number in which the LC is belonging. As can be seen from the definition here https* |//github.com/apsallid/HGCalValidator/blob/master/HGCalAnalysis/interface/HGCalInfo.h#L827-L828 it starts from 0 and ends at 100 in the V14 and previous geometry scenarios where the total number 
-of layers in each HGCAL endcap is 50. So, we start from -z and 0 is the first layer (layer 1) and we start counting up to 49 for layer 50 of 
--z. Then, 50 stands for layer 1 of +z up to 99 for layer 100 of +z. In HGCAL V16 geometry scenario (latest at the moment of writing these notes)
-total number of layers is 47. So layer start from 0 and goes up to 93 to count a total of 94 layers in both endcaps. 
+|*layer* | The layer number in which the LC is belonging. As can be seen from the definition [here](https://github.com/apsallid/HGCalValidator/blob/master/HGCalAnalysis/interface/HGCalInfo.h#L827-L828) it starts from 0 and ends at 100 in the HGCAL V14 geometry as well as for previous geometry scenarios where the total number of layers in each HGCAL endcap is 50. So, we start from -z and 0 is the first layer (layer 1), then we go counting up to 49 for layer 50 of -z. Then, 50 stands for layer 1 of +z up to 99 for layer 100 of +z. In HGCAL V16 geometry scenario (latest at the moment of writing these notes) total number of layers is 47. So layer start from 0 and goes up to 93 to count a total of 94 layers in both endcaps. 
 |*nhitCore* | A counter of the reconstructed hits in a layerCluster with fraction 1. For the concept of fraction. It is logical to assume that in a specific cell more than one simulated hits will contribute to the related reconstructed hit energy. If there is only one the fraction is 1. 
 |*nhitAll* | The total number of reconstructed hits related to the LC under study. 
 |*rechitSeed* | The seed recostructed hit, that is the hit with the most energy. Through this integer we can find it in the collection of all rechits of the LC. 

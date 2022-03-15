@@ -45,6 +45,8 @@ Let's only place here a couple of plots and try to explain how they are created.
 
  You can find the code responsible for this plot in [these lines](https://github.com/apsallid/HGCalValidator/blob/master/HGCalAnalysis/python/hgcalHistHelpers.py#L831-L842) and below ![](https://apsallid.web.cern.ch/apsallid/plotexample.png)
 
+After the standard dataframe selection and grouping, we create a numpy array with the generated energy of equal length as the clustered energy. We always flatten the arrays to end up with 1D easier objects and then taking advantage of the power of the numpy arrays we just divide to get to the desired result. `histValue1D` is used all the time and deserves a minute of your time to understand it. It takes as input a list, while it's second argument `histDict_sumLCene` is a dictionary with the tag (here it is "sumLCeneOverEgen") as the key. So, we could use everywhere the same dictionary without fear of overwriting since the key will be different, however, we don't follow this and most of the time we create a new dictionary. The rest of the options should be easier to understand. Finally, you should have the `histPrintSaveAll` line, since otherwise there will be no file written in your output folder. 
+
 
 
 

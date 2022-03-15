@@ -43,7 +43,7 @@ Let's only place here a couple of plots and try to explain how they are created.
 
 ![](https://apsallid.web.cern.ch/apsallid/output_forChinZhen/sumLCeneOverEgen.png)
 
- You can find the code responsible for this plot in [these lines](https://github.com/apsallid/HGCalValidator/blob/master/HGCalAnalysis/python/hgcalHelpers.py#L231)
+ You can find the code responsible for this plot in [these lines](https://github.com/apsallid/HGCalValidator/blob/master/HGCalAnalysis/python/hgcalHistHelpers.py#L831-L842) and below ![](https://apsallid.web.cern.ch/apsallid/plotexample.png)
 
 
 

@@ -4,6 +4,6 @@ The reconstructed hits in each layer of HGCAL are clustered together using the C
 
 In this exercise we will be working with LCs. In the input file you will find the following variables: 
 
-| Variables | Notes |
+| Variables | Description |
 |:----------|:------|
-|EventId | An integer starting from 0 to keep track of which event we are processing.| 
+|*EventId* | An integer starting from 0 to keep track of which event we are processing.| 

@@ -17,7 +17,7 @@ In this exercise we will be working with LCs. In the input file you will find th
 |*rechitSeed* | The seed recostructed hit, that is the hit with the most energy. Through this integer we can find it in the collection of all rechits of the LC. 
 |*lClusHits* | DetId is a general CMS concept with an unsigned int that characterizes a single cell of an active material of a detector, so that we know where exactly in real space our hit (reco or sim) is located. 
 |*rechit_eta, rechit_phi, rechit_pt, rechit_energy, rechit_x, rechit_y, rechit_z, rechit_time* | Self explained properties of the recostructed hit. 
-|*rechit_uncalib_energy* | This is the uncalibrated reconstructed hit energy in number of MIPs. Check here for the basic method that access the uncalibrated rechits collection. https* |//github.com/apsallid/HGCalValidator/blob/master/HGCalAnalysis/interface/HGCalInfo.h#L851-L852
+|*rechit_uncalib_energy* | This is the uncalibrated reconstructed hit energy in number of MIPs. Check [here](https://github.com/apsallid/HGCalValidator/blob/master/HGCalAnalysis/interface/HGCalInfo.h#L851-L852) for the basic method that access the uncalibrated rechits collection. |
 |*rechit_thickness* | There are 3 silicon thicknesses, 120 um, 200 um and 300 um, while for scintillator -1 is used. In this way we know what kind of rechit we are dealing with. 
 |*rechit_layer* | The layer of the rechit. 
 |*rechit_wafer_u* | The u coordinate of the wafer the rechit belongs to. 
@@ -25,5 +25,5 @@ In this exercise we will be working with LCs. In the input file you will find th
 |*rechit_cell_u* | The u coordinate of the rechit. 
 |*rechit_cell_v* | The v coordinate of the rechit. 
 |*rechit_isHalf* | if the cell is a half cell it is true. A number of different cells exist and other methods is better to be used if someone is interested about other kinds.  
-|*rechit_flags* | Characterize the rechit according to the related fraction. See here https* |//github.com/apsallid/HGCalValidator/blob/master/HGCalAnalysis/interface/HGCalInfo.h#L859-L868 . 
+|*rechit_flags* | Characterize the rechit according to the related fraction. See [here](https://github.com/apsallid/HGCalValidator/blob/master/HGCalAnalysis/interface/HGCalInfo.h#L859-L868) |. 
 |*rechit_layerclusterid* | The id of the LC the rechit belongs to. 

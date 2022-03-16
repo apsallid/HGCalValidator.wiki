@@ -27,7 +27,7 @@ git clone git@github.com:apsallid/HGCalValidator
 cp /afs/cern.ch/work/a/apsallid/public/HGCal/rootlogon.C .
 # This is the input file needed for the exercise. 
 cp /afs/cern.ch/work/a/apsallid/public/HGCal/hgc.root .
-# Compile
+# Compile. Ignore warnings of unused variables, will fix that sooner or later.  
 scram b -j 8
 
 

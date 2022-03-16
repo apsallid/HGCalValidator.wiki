@@ -8,7 +8,7 @@ are using the RDataFrame technology, which is by far superior with the multithre
 LayerCluster that we will be working here, simple pandas dataframes will do, that is up to 1000 events. 
 When reaching 10000 events someone should move to RDataFrame, just following the example in the SimClusters relevant function. 
 
-As mentioned in the main [README](https://github.com/apsallid/HGCalValidator/blob/master/README) file, we have followed the basic/official HGCAL ntuple tools, which at the moment is unmaintained. 
+As mentioned in the main [README](https://github.com/apsallid/HGCalValidator/blob/master/README) file, we have followed the basic/official HGCAL ntuple tools, which at the moment are unmaintained. 
 They provide many helpful python functions so that we can easily access/loop through branches of ROOT trees, which aren't simple 
 numbers but C++ objects. For example, when looping through LayerClusters there are simple integer/float branches but there are also 
 C++ vectors to save all recostructed hits of a LayerCluster. These loops are performed easily thanks to specific functions [here](https://github.com/apsallid/HGCalValidator/blob/master/HGCalAnalysis/python/NtupleDataFormat.py). 

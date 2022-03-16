@@ -2,7 +2,7 @@ The objects that this package monitors are: Reconstructed hits, LayerClusters, T
 
 The reconstructed hits in each layer of HGCAL are clustered together using the CLUE algorithm, to produce the so called LayerClusters (LCs). You can find [here](https://hgcal.web.cern.ch/Reconstruction/Tutorial/#hgcal-layer-clustering) more about CLUE. So, LCs are 2D objects, which are the basic building blocks of the HGCAL reconstruction, TICL. You can find out more about TICL [here](https://hgcal.web.cern.ch/Reconstruction/TICL/). The input to TICL are the LCs, while the output is the so called Tracksters (=tracks like clusters). A [Trackster](https://hgcal.web.cern.ch/Reconstruction/Tutorial/#ticl-tracksters) is a collection of LCs and a 3D object. 
 
-In this exercise we will be working with LCs with a sample that contains photons of 100 GeV shot in front of the CE-E part of HGCAL targeting 120 $\mu$m silicon cells. In this input file you will find the following variables (later when the calibration part will be ready I will update with the extra variables): 
+In this exercise we will be working with LCs with a sample that contains photons of 100 GeV shot in front of the CE-E part of HGCAL targeting 120 $\mu$ m silicon cells. In this input file you will find the following variables (later when the calibration part will be ready I will update with the extra variables): 
 
 | Variables | Description |
 |:----------|:------|

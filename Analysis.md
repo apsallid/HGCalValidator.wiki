@@ -18,9 +18,10 @@ C++ vectors to save all recostructed hits of a LayerCluster. These loops are per
 The basic script is [monitorHGCAL.py](https://github.com/apsallid/HGCalValidator/blob/master/HGCalAnalysis/python/monitorHGCAL.py). Go through the basic options [here](https://github.com/apsallid/HGCalValidator/blob/master/HGCalAnalysis/python/monitorHGCAL.py#L22-L31) to understand each one. 
 In order to run this succesfully, the set up recipe in the [Set up](https://github.com/apsallid/HGCalValidator/wiki/Set-up) section should be run first. 
 
-To run through LayerClusters tree in the input ROOT file do: 
-
+To run through LayerClusters tree in the input ROOT file, first create the output PerLayer directory and then use [monitorHGCAL.py](https://github.com/apsallid/HGCalValidator/blob/master/HGCalAnalysis/python/monitorHGCAL.py):
+ 
 ```
+mkdir -p output_dir/PerLayer
 time python3 HGCalValidator/HGCalAnalysis/python/monitorHGCAL.py --input hgc.root --object LayerClusters --maxEvents -1 --verbosityLevel 2 --output output_test --outDir output_dir --genEnergy 100
 ```
 

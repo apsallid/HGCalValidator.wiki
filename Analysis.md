@@ -50,8 +50,8 @@ After the standard dataframe selection and grouping, we create a numpy array wit
 
 ## Task
 
-In this task you are asked to plot the shower depth variable. To accomplish this you will need a new file which you will be provided. 
-This new file contains an extra branch in the LayerClusters tree called "matbudget", which for each LayerCluster it saves the amount of 
+In this task you are asked to plot the shower depth variable. To accomplish this you will need a new file, which you will be provided. 
+This new file contains an extra branch in the LayerClusters tree called `matbudget`, which for each LayerCluster it saves the amount of 
 material budget in front of its layer, not including the active (Silicon or Scintillator) but only the passive materials. This refers only 
 to HGCAL, no material budget due to detectors in front of HGCAL (Tracker/MTD/Cabling/Services etc.) is taken into account. It is a file 
 generated using the official material budget plots of HGCAL, which can be run following instructions in the HGCAL 
@@ -59,23 +59,24 @@ website [here](https://hgcal.web.cern.ch/MaterialBudget/MaterialBudget/).
 
 The procedure you should follow to accomplish this task is: 
 
-* Copy the new file to your src area
+* Copy the new file to your `src` area
 
+```
 cd $CMSSW_BASE/src
 cmsenv
 cp /afs/cern.ch/work/a/apsallid/public/HGCal/hgc_with_matbudget.root . 
+```
 
 * Go to the [hgcalHelpers.py](https://github.com/apsallid/HGCalValidator/blob/master/HGCalAnalysis/python/hgcalHelpers.py) file in your [analyzeLayerClusters](https://github.com/apsallid/HGCalValidator/blob/master/HGCalAnalysis/python/monitorHGCAL.py#L73-L74) function and add the 
-"matbudget" variable to the per LayerCluster dataframe (not the per RecHit one), so that you can treet it as a per LayerCluster variable. 
+`matbudget` variable to the per LayerCluster dataframe (not the per RecHit one), so that you can treet it as a per LayerCluster variable. 
 
 * Now, that you have the amount of material budget in front of each layer go to the [layerClusterPlots](https://github.com/apsallid/HGCalValidator/blob/master/HGCalAnalysis/python/hgcalHelpers.py#L231) and create the shower depth plot. The shower depth is defined as 
 
-https://apsallid.web.cern.ch/apsallid/showerdepth.png
+![](https://apsallid.web.cern.ch/apsallid/showerdepth.png)
 
 `n` is the total number of layers. Essentially, the total energy in each layer `i` is 
 weighted by the amount of accumulated material budget in front of `i`. 
-Both these factors are available in the dataframe through "matbudget" and "energy". Make a new column "showerdepth", export it to a 1D numpy array and 
-plot it. Finally, also plot the normalized shower depth t/<t>. 
+Both these factors are available in the dataframe through `matbudget` and `energy`. Make a new column `showerdepth`, export it to a 1D numpy array and plot it. Finally, also plot the normalized shower depth `t/<t>`. 
 
 
 

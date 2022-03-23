@@ -21,7 +21,7 @@ In this exercise we will be working with LCs (later when the calibration part wi
 |*rechitSeed* | The seed recostructed hit, that is the hit with the most energy. Through this integer we can find it in the collection of all rechits of the LC. 
 |*lClusHits* | DetId is a general CMS concept with an unsigned int that characterizes a single cell of an active material of a detector, so that we know where exactly in real space our hit (reco or sim) is located. 
 |*rechit_eta, rechit_phi, rechit_pt, rechit_energy, rechit_x, rechit_y, rechit_z, rechit_time* | Self explained properties of the recostructed hit. Remember CMS units are cm, GeV and ns. 
-|*rechit_uncalib_energy* | This is the uncalibrated reconstructed hit energy in number of MIPs. Check [here](https://github.com/apsallid/HGCalValidator/blob/master/HGCalAnalysis/interface/HGCalInfo.h#L851-L852) for the basic method that access the uncalibrated rechits collection. |
+|*rechit_uncalib_energy* | This is the uncalibrated reconstructed hit energy in number of MIPs. Check [here](https://github.com/apsallid/HGCalValidator/blob/master/HGCalAnalysis/interface/HGCalInfo.h#L851-L852) for the basic method that access the uncalibrated rechits collection. If you want to know more on how we end up with MIPs, check [here](https://hgcal.web.cern.ch/HitCalibration/hitCalibration/) |
 |*rechit_thickness* | There are 3 silicon thicknesses, 120 um, 200 um and 300 um, while for scintillator -1 is used. In this way we know what kind of rechit we are dealing with. 
 |*rechit_layer* | The layer of the rechit. 
 |*rechit_wafer_u* | The u coordinate of the wafer the rechit belongs to. 

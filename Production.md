@@ -40,4 +40,94 @@ scram b -j 8
 </p>
 </details>
 
+## Final output ntuples
+
+It's time for `runTheMatrix.py` tool, which is the official, easiest and safer way to run simulation, digitization and reconstruction in CMS. Check [here](https://hgcal.web.cern.ch/GettingStarted/) for some info. The first decision we need to take is which geometry to use. The one we work is `D88`, as you have seen already from the analysis instructions. Then, we should decide whether we need to shoot from the vertex or we want to avoid all detectors before HGCAL and just shoot in front of HGCAL. Below we will go through both options. Finally, as an example here we will produce electrons of 100 GeV energy. 
+
+<details><summary>Production recipe</summary>
+<p>
+
+```
+# By now you should have set up your working area.  
+# With the command below we print only normal (no DD4HEP) D88 workflows without PU. 
+runTheMatrix.py -n -w upgrade |  grep -v PU | grep D88 | grep -v DD
+# In case we want the electron from the vertex workflow we do 
+runTheMatrix.py -n -w upgrade |  grep -v PU | grep D88 | grep -v DD| grep SingleElectron
+#Let's pick workflow 39402.0 with electron of pt 35 GeV (no energy samples). Observe the dryRun option below 
+#since we do not want to run it with the default settings.  
+runTheMatrix.py -w upgrade -l 39402.0 -t 8 --dryRun
+#Go to the newly created file and open cmdLog. In each line add the no_exec option and change the 
+#-n option to run the amount of events you wish to run e.g. 1000 events for us. So, do : 
+cmsDriver.py SingleElectronPt35_pythia8_cfi  -s GEN,SIM -n 1000 --conditions auto:phase2_realistic_T21 --beamspot HLLHC --datatier GEN-SIM --eventcontent FEVTDEBUG --geometry Extended2026D88 --era Phase2C17I13M9 --relval 9000,100 --no_exec --fileout file:step1.root  --nThreads 8
+cmsDriver.py step2  -s DIGI:pdigi_valid,L1TrackTrigger,L1,DIGI2RAW,HLT:@fake2 --conditions auto:phase2_realistic_T21 --datatier GEN-SIM-DIGI-RAW -n 1000 --eventcontent FEVTDEBUGHLT --geometry Extended2026D88 --era Phase2C17I13M9 --no_exec --filein  file:step1.root  --fileout file:step2.root  --nThreads 8
+cmsDriver.py step3  -s RAW2DIGI,L1Reco,RECO,RECOSIM,PAT,VALIDATION:@phase2Validation+@miniAODValidation,DQM:@phase2+@miniAODDQM --conditions auto:phase2_realistic_T21 --datatier GEN-SIM-RECO,MINIAODSIM,DQMIO -n 1000 --eventcontent FEVTDEBUGHLT,MINIAODSIM,DQM --geometry Extended2026D88 --era Phase2C17I13M9 --no_exec --filein  file:step2.root  --fileout file:step3.root  --nThreads 8
+
+```
+</p>
+</details>
+
+At this point you should have 3 files: 
+
+* SingleElectronPt35_pythia8_cfi_GEN_SIM.py 
+
+The first one is responsible for simulation. Open it and ask for electrons of E 100 GeV. To do this go to the generator fragment (line 95 at this workflow) and change MaxPt -> MaxE and MinPt -> MinE and for values ask to start from 99.99 GeV to 100.01 GeV. This not exact 100 GeV is coming from an old danger not renewing the random seed if this was exact, but it is not true any more. However, to be on the safe side we keep this range. Is there anything you need to change? Do you want 
+to shoot at a different eta (maybe 1.99->2.01?), maybe produce some samples in a number of different etas or energies? Just make your 
+choice and continue. I suggest also to put AddAntiParticle = cms.bool(False) to just shoot one electron per event. Finally, instead of 
+the "Pythia8PtGun", change to "Pythia8EGun"
+
+* step2_DIGI_L1TrackTrigger_L1_DIGI2RAW_HLT.py 
+
+Keep this file unchanged. It is the one that is responsible for the digitization. 
+
+* step3_RAW2DIGI_L1Reco_RECO_RECOSIM_PAT_VALIDATION_DQM.py
+
+This is the reco step that is responsible for running the reconstruction (among other) step and it is in this step that our new `HGCalValidator` package will be run. Open the file and add in line 267, just after the customization of processes comment, the lines below to save our new `hgc.root` ntuple root tree. Of course, if you do a production you should remember at the end to rename the root file with a meaningful name, avoiding to overwrite things. You should add: 
+
+<details><summary>Add these lines in reco step config file</summary>
+<p>
+
+```
+process.TFileService = cms.Service(
+    "TFileService",
+    fileName = cms.string("hgc.root"),
+    closeFileFast = cms.untracked.bool(True)
+)
+
+```
+</p>
+</details>
+
+Now, you are ready to run the 3 scripts: 
+
+<details><summary>Run</summary>
+<p>
+
+```
+
+time cmsRun SingleElectronPt35_pythia8_cfi_GEN_SIM.py
+time cmsRun step2_DIGI_L1TrackTrigger_L1_DIGI2RAW_HLT.py
+time cmsRun step3_RAW2DIGI_L1Reco_RECO_RECOSIM_PAT_VALIDATION_DQM.py
+#Choose a name to avoid overwriting your root file. 
+mv hgc.root hgc_E100GeV_eta2p0_fromvertex.root
+
+```
+</p>
+</details>
+
+It should take some time for 1000 events. For me it took ~ 54 minutes. That's why there is a more complicated production workflow, 
+especially for 10000 events, so that we can submit to condor these as individual jobs.  
+
+In case you want to work with electrons in front of HGCAL you should look for the `closeby` gun. That is, 
+
+```
+runTheMatrix.py -n -w upgrade |  grep -v PU | grep D88 | grep -v DD| grep CloseBy |grep CE_E
+runTheMatrix.py -w upgrade -l 39495.0 -t 8 --dryRun
+```
+
+At this point you can follow along the same lines as the previous case of the gun from the vertex. 
+However, keep in mind that this is already an energy gun, so adjust `EnMin`, `EnMax`. 
+Don't forget to ask for electrons (`PartID 11` instead of the default `22` with photons). Also, keep in 
+mind that eta variable is not working here by default, so put `ControlledByEta` to `True` to add the desired eta range. 
+Otherwise, you should adjust `R` and `z` to shoot at a specific radius and `z` distance from vertex. 
+
 

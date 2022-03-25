@@ -9,3 +9,35 @@ Keep in mind that this runs the `HGCalValidator` package, so it is assumed that 
 It is recommended not to save all objects but only the ones you want to work with since for a large amount of events, for example 1000 events, 
 the output file will be large and more difficult to work with. So, if you want to work with `LayerClusters`, keep [doLayerClustersTree](https://github.com/apsallid/HGCalValidator/blob/master/HGCalAnalysis/python/HGCalAnalysis_cfi.py#L48) to `True` and all other to `False`. If on the other hand, you wish to 
 work with the calibration of the reconstructed hits, switch [doLayerClustersTree](https://github.com/apsallid/HGCalValidator/blob/master/HGCalAnalysis/python/HGCalAnalysis_cfi.py#L48) to `False`, and make [doSimClustersTree](https://github.com/apsallid/HGCalValidator/blob/master/HGCalAnalysis/python/HGCalAnalysis_cfi.py#L43) `True`. 
+
+## Set up
+
+Although, it is not necessary and a single working area can be used for both production and analysis, we will start fresh. So, 
+
+<details><summary>Set up recipe</summary>
+<p>
+
+```
+#Log in lxplus7 and create a folder that will be your working area.
+#Give it a meaningful name related to your work. 
+mkdir YourProductionFolder
+cd YourProductionFolder
+#At the moment of writing these instructions this is the latest 
+#available CMSSW version.
+cmsrel CMSSW_12_3_0_pre6
+cd CMSSW_12_3_0_pre6/src
+cmsenv
+git cms-addpkg Validation/Configuration
+#Add HGCalAnalysis to the sequence. It could be added to an ntuple step after the reco step
+#but for the moment we will do it like this in an ugly way. 
+cp /afs/cern.ch/work/a/apsallid/public/HGCal/hgcalSimValid_cff.py Validation/Configuration/python/.
+# The new package
+git clone git@github.com:apsallid/HGCalValidator
+# Compile. Ignore warnings of unused variables, will fix that sooner or later.  
+scram b -j 8
+
+```
+</p>
+</details>
+
+

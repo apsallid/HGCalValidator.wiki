@@ -130,4 +130,19 @@ Don't forget to ask for electrons (`PartID 11` instead of the default `22` with 
 mind that eta variable is not working here by default, so put `ControlledByEta` to `True` to add the desired eta range. 
 Otherwise, you should adjust `R` and `z` to shoot at a specific radius and `z` distance from vertex. 
 
+## Working with condor
+
+In this subsection we move to `condor`. At some point we will be asked to produce resolution/linearity 
+plots. For this to happen we will have to produce samples of various energies, namely 
+`E = [2,3,5,8,10,15,30,50,80,100,120,150,180,200,250,300,400,500] GeV`. Therefore, it becomes clear that the complexity explodes and we have to run all these samples in parallel. 
+
+There are 5 scripts: `production_withdeltas.py`, `SubmitHGCalPGun.py`, `launchProduction.sh`, `launchProduction_Resol.sh`, `produceSkeletons_D88_NoSmear_noPU.sh` and `SubmitFileGSD.sh`. These are under the `scripts` and `python` directories in the `HGCalProduction` folder. 
+
+The `production_withdeltas.py` is a wrapper around the basic script, which is `SubmitHGCalPGun.py`. `SubmitHGCalPGun.py` creates the jobs, configs and all the structure and sent the jobs to condor. Condor needs a `.sh` script and this is the `SubmitFileGSD.sh`. 
+
+The `production_withdeltas.py` is used to loop through a number of energies (or pt or deltas but you won't need that) so that we do not have to give `SubmitHGCalPGun.py` each time for a different energy. However, we will have also samples 
+depending on the position of the particle gun. This is why we use `launchProduction.sh`. It uses `production_withdeltas.py` for a number of different particle gun positions, which is necessary for example for the rechit calibration we are performing in HGCAL DPG. However, for the resolution plot I created `launchProduction_Resol.sh`, which is the same as `launchProduction.sh`, but for 
+only one position of the gun, as you can see by opening the file and inspecting the `R` and `z` values.
+
+A newcomer may at first be disappointed by the complexity of the procedure, but it really deserves the trouble since this is essentially the same workflow for anything someone wants to do in CMSSW.  Be sure to check the scripts for my username and change to yours. 
 

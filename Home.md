@@ -10,4 +10,7 @@ This wiki page contains instructions on how to run the analysis and production o
 
 [Production](https://github.com/apsallid/HGCalValidator/wiki/Production)
 
+[Resolution](https://github.com/apsallid/HGCalValidator/wiki/Resolution) 
+
+
 

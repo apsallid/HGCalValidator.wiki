@@ -134,9 +134,9 @@ Otherwise, you should adjust `R` and `z` to shoot at a specific radius and `z` d
 
 In this subsection we move to `condor`. At some point we will be asked to produce resolution/linearity 
 plots. For this to happen we will have to produce samples of various energies, namely 
-`E = [2,3,5,8,10,15,30,50,80,100,120,150,180,200,250,300,400,500] GeV`. Therefore, it becomes clear that the complexity explodes and we have to run all these samples in parallel. 
+`E = [2,3,5,8,10,15,30,50,80,100,120,150,180,200,250,300,400,500] GeV`, or even samples of for different particles. Therefore, it becomes clear that the complexity explodes and we have to run all these samples in parallel. We use `condor` for this task and the relevant code is in the `HGCalProduction` folder. 
 
-There are 5 scripts: `production_withdeltas.py`, `SubmitHGCalPGun.py`, `launchProduction.sh`, `launchProduction_Resol.sh`, `produceSkeletons_D88_NoSmear_noPU.sh` and `SubmitFileGSD.sh`. These are under the `scripts` and `python` directories in the `HGCalProduction` folder. 
+There are 5 scripts that needs your attention: `production_withdeltas.py`, `SubmitHGCalPGun.py`, `launchProduction.sh`, `launchProduction_Resol.sh`, `produceSkeletons_D88_NoSmear_noPU.sh` and `SubmitFileGSD.sh`. These are under the `scripts` and `python` directories in the `HGCalProduction` folder. 
 
 The `production_withdeltas.py` is a wrapper around the basic script, which is `SubmitHGCalPGun.py`. `SubmitHGCalPGun.py` creates the jobs, configs and all the structure and sent the jobs to condor. Condor needs a `.sh` script and this is the `SubmitFileGSD.sh`. 
 
@@ -144,5 +144,62 @@ The `production_withdeltas.py` is used to loop through a number of energies (or 
 depending on the position of the particle gun. This is why we use `launchProduction.sh`. It uses `production_withdeltas.py` for a number of different particle gun positions, which is necessary for example for the rechit calibration we are performing in HGCAL DPG. However, for the resolution plot I created `launchProduction_Resol.sh`, which is the same as `launchProduction.sh`, but for 
 only one position of the gun, as you can see by opening the file and inspecting the `R` and `z` values.
 
-A newcomer may at first be disappointed by the complexity of the procedure, but it really deserves the trouble since this is essentially the same workflow for anything someone wants to do in CMSSW.  Be sure to check the scripts for my username and change to yours. 
+A newcomer may at first be disappointed by the complexity of the procedure, but it really deserves the trouble, since this is essentially the same workflow for anything someone wants to do in CMSSW.  Be sure to check the scripts for my username and change to yours. 
+
+### Set up
+
+Below you can see the full recipe for creating ntuples of different energies. We will need some 
+extra staff with respect to the setup you run in [Set up](https://github.com/apsallid/HGCalValidator/wiki/Set-up)
+webpage, similar to the set up we did above this subsection. 
+
+<details><summary>Setup for condor</summary>
+<p>
+
+```
+
+#Log in lxplus7 and create a folder that will be your working area.
+#Give it a meaningful name related to your work. 
+mkdir YourProductionFolder
+cd YourProductionFolder
+#At the moment of writing these instructions this is the latest 
+#available CMSSW version.
+cmsrel CMSSW_12_3_0_pre6
+cd CMSSW_12_3_0_pre6/src
+cmsenv
+git cms-addpkg Validation/Configuration
+#Add HGCalAnalysis to the sequence. It could be added to an ntuple step after the reco step
+#but for the moment we will do it like this in an ugly way. 
+cp /afs/cern.ch/work/a/apsallid/public/HGCal/hgcalSimValid_cff.py Validation/Configuration/python/.
+# The new package
+git clone git@github.com:apsallid/HGCalValidator
+# Compile. Ignore warnings of unused variables, will fix that sooner or later.  
+scram b -j 8
+# The location to run the scripts and launch production is here
+cd $CMSSW_BASE/src/HGCalValidator/HGCalProduction/python/
+# If you want to change the scripts, you should compile from the src area so that 
+# the scripts can be copied. If you don't, you will think that you are running 
+# with the updated configuration, but you will be running with the old one. 
+# So, be careful not to waste time and always compile if you touch anything 
+# from the src directory. 
+produceSkeletons_D88_NoSmear_noPU.sh
+# Now you are ready to launch the production. 
+# Inspect each line when running the GSD. Check for my username. I think there is no reason 
+# for more that 10000 events. Even with 1000 you may be satisfied. When you feel that 
+# everything is in place, go up to the src directory and compile so that the 
+# new script is copied. 
+cd $CMSSW_BASE/src
+scram b -j 8
+cd $CMSSW_BASE/src/HGCalValidator/HGCalProduction/python/
+launchProduction_Resol.sh GSD
+#Now, wait. Then when GSD finishes check so that you have the correct date 
+#on the top of launchProduction_Resol.sh. When ready run the RECO step. 
+launchProduction_Resol.sh RECO
+
+```
+</p>
+</details>
+
+
+
+
 

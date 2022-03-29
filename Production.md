@@ -146,13 +146,13 @@ only one position of the gun, as you can see by opening the file and inspecting 
 
 A newcomer may at first be disappointed by the complexity of the procedure, but it really deserves the trouble, since this is essentially the same workflow for anything someone wants to do in CMSSW.  Be sure to check the scripts for my username and change to yours. 
 
-### Set up
+### To ntuples
 
 Below you can see the full recipe for creating ntuples of different energies. We will need some 
 extra staff with respect to the setup you run in [Set up](https://github.com/apsallid/HGCalValidator/wiki/Set-up)
 webpage, similar to the set up we did above this subsection. 
 
-<details><summary>Setup for condor</summary>
+<details><summary>Recipe to get ntuples</summary>
 <p>
 
 ```
@@ -199,7 +199,54 @@ launchProduction_Resol.sh RECO
 </p>
 </details>
 
+At this point you should have at your output area, that is the path you gave for `--eosArea` option in the 
+`launchProduction_Resol.sh`, a number of folders with the different energies you asked in `line 82` of the 
+`production_withdeltas.py` script [here](https://github.com/apsallid/HGCalValidator/blob/master/HGCalProduction/python/production_withdeltas.py#L82). 
+Don't forget to adjuct in there the `opt.PARTID`, if you are working with electrons (change `22` to `11`). These folder have two subfolders, `RECO` and `DQM`. Ignore the `DQM`, what you want is in `RECO` with the string `*hgc_*`. If you asked for 10000 events with 1000 events per job, you should see 10 files in each `RECO` subfolder. Let's merge these. Change below to your path where necessary. 
 
+<details><summary>Merge ntuples</summary>
+<p>
+
+```
+
+#Time to create the trees, that is the input the resolution plots script
+thedate="20220327"
+#Change this to your personal folder of preference
+outputarea="/eos/cms/store/group/dpg_hgcal/comm_hgcal/apsallid/CalibrationStudies"
+#In this example we shoot to the CE_E_Front_120um
+region="CE_E_Front_120um"
+#In the for loop below we will create two folders. The Ntuples_${thedate}
+#will contain the merged ntuples from the RECO step per region, while the ResolutionTrees_${thedate}
+#will contain the trees to fit for the resolution plot. 
+#This dirs variable points to the folders with the output ntuples of the RECO step. We want to 
+#merge these output files and gather them in a dedicated folder, that is the Ntuples_${thedate}. 
+dirs=`ls -d /eos/cms/store/group/dpg_hgcal/comm_hgcal/apsallid/CalibrationStudies/CloseByParticleGunProducer_apsallid_*${region}*apsallid*${thedate}/RECO`
+for i in $region; do echo $i; mkdir -p ${outputarea}/Ntuples_${thedate}/${region}; mkdir -p ${outputarea}/ResolutionTrees_${thedate}/${region}; for j in $dirs; do echo ${j}; mergename=`ls ${j}/*hgc_1.root | awk -F"RECO/" '{print $2}' | awk -F"_1.root" '{print $1}'`; echo $mergename; hadd ${outputarea}/Ntuples_${thedate}/${region}/${mergename}.root ${j}/*hgc*.root;done; done;
+
+```
+</p>
+</details>
+
+### To trees
+
+So, now the directory `Ntuples_${thedate}/${region}` should be filled with your ntuples. 
+This is the necessary input to run the `monitorHGCAL.py` script. 
+The output where you will find the trees will be in `${outputarea}/ResolutionTrees_${thedate}/${region}`. 
+
+<details><summary>Recipe to create trees</summary>
+<p>
+
+```
+recotrees=`ls ${outputarea}/Ntuples_${thedate}/${region}`
+soncut="3"
+for i in $recotrees; do echo $i; energy=`echo $i | awk -F"_E" '{print $2}' | awk -F".0To" '{print $1}'`; echo $energy; mkdir simclusters_singlephoton_e${energy}GeV_${region}; time python3 HGCalValidator/HGCalAnalysis/python/monitorHGCAL.py --input ${outputarea}/Ntuples_${thedate}/${region}/${i} --object SimClusters --maxEvents 1000 --verbosityLevel 2 --output hgc_singlephoton_e${energy}GeV_nopu --outDir simclusters_singlephoton_e${energy}GeV_${region} --ecut ${soncut} --genEnergy ${energy}; cp simclusters_singlephoton_e${energy}GeV_${region}/hgc_singlephoton_e${energy}GeV_nopu.root ${outputarea}/ResolutionTrees_${thedate}/${region}/. ; done;
+
+
+```
+</p>
+</details>
+
+Since now we have the trees of various energies, we can go and create the resolution/linearity plots. 
 
 
 
